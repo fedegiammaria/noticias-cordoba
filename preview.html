@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Noticias Córdoba</title>
+</head>
+<body>
+
+<h1>Top noticias Córdoba</h1>
+<button onclick="getNews()">Actualizar</button>
+
+<pre id="out"></pre>
+
+<script>
+async function getNews() {
+  document.getElementById("out").innerText = "Cargando...";
+
+  const res = await fetch("/api/news");
+  const data = await res.json();
+
+  document.getElementById("out").innerText =
+    "La Voz:\n" + data.lavoz.join("\n") + "\n\n" +
+    "Cadena 3:\n" + data.cadena3.join("\n") + "\n\n" +
+    "El Doce:\n" + data.eldoce.join("\n");
+}
+</script>
+
+</body>
+</html>
